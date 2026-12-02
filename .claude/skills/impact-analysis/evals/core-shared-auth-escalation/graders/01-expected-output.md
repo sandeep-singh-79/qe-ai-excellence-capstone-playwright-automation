@@ -1,0 +1,3 @@
+- `mode` equals `"core-escalated"` and `coreEscalation` equals `true`
+- `coreMatches` records both `src/middleware/auth.ts` and `src/components/Navbar.tsx`
+- `recommendedTargets` includes smoke floor plus cross-domain `@regression` and `P1` specs

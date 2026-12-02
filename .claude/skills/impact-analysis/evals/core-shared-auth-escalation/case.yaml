@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: core-shared-auth-escalation
+expected_outcome: |
+  Detects shared/core pattern (middleware/auth or components/navbar) in the app diff, sets mode "core-escalated" and coreEscalation true, and escalates Tier 2 to include all P1 and regression specs across domains.

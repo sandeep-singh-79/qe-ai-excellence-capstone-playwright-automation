@@ -1,0 +1,3 @@
+- `unauthoredGaps` contains an entry for `/bookings/waitlist` with `source: "app-diff"`
+- `summary.routeToPlannerGenerator` equals `true`
+- `impactedDomains` includes `"bookings"`

@@ -1,0 +1,240 @@
+{
+  "runId": "impact-2026-12-02T11:17:20.729Z",
+  "timestamp": "2026-12-02T11:17:20.730Z",
+  "mode": "targeted",
+  "inputs": {
+    "changedFilesCount": 3,
+    "changedFiles": [
+      "src/routes/bookings.ts",
+      "src/components/BookingCheckoutModal.tsx",
+      "src/pages/MyBookingsPage.tsx"
+    ],
+    "diffHints": [
+      "/bookings/waitlist"
+    ]
+  },
+  "coreEscalation": false,
+  "coreMatches": [],
+  "impactedDomains": [
+    "bookings"
+  ],
+  "domainHits": {
+    "bookings": [
+      "src/routes/bookings.ts",
+      "/bookings/waitlist",
+      "DELETE /bookings/:id"
+    ]
+  },
+  "summary": {
+    "totalAvailableSpecs": 23,
+    "selectedSpecsCount": 11,
+    "tier1SmokeCount": 6,
+    "tier2ImpactedCount": 5,
+    "tier3DeferredCount": 12,
+    "unauthoredGapsCount": 2,
+    "routeToPlannerGenerator": true
+  },
+  "tier1SmokeSpecs": [
+    {
+      "specPath": "tests/eventhub/api/api-auth.spec.ts",
+      "specFile": "api-auth.spec.ts",
+      "tier": "tier1-smoke",
+      "riskScore": 100,
+      "reasons": [
+        "mandatory-smoke-floor"
+      ]
+    },
+    {
+      "specPath": "tests/eventhub/api/api-health.spec.ts",
+      "specFile": "api-health.spec.ts",
+      "tier": "tier1-smoke",
+      "riskScore": 100,
+      "reasons": [
+        "mandatory-smoke-floor"
+      ]
+    },
+    {
+      "specPath": "tests/eventhub/api/gen_auth.spec.ts",
+      "specFile": "gen_auth.spec.ts",
+      "tier": "tier1-smoke",
+      "riskScore": 100,
+      "reasons": [
+        "mandatory-smoke-floor"
+      ]
+    },
+    {
+      "specPath": "tests/eventhub/api/gen_health.spec.ts",
+      "specFile": "gen_health.spec.ts",
+      "tier": "tier1-smoke",
+      "riskScore": 100,
+      "reasons": [
+        "mandatory-smoke-floor"
+      ]
+    },
+    {
+      "specPath": "tests/eventhub/ui/auth.spec.ts",
+      "specFile": "auth.spec.ts",
+      "tier": "tier1-smoke",
+      "riskScore": 100,
+      "reasons": [
+        "mandatory-smoke-floor"
+      ]
+    },
+    {
+      "specPath": "tests/eventhub/ui/gen_auth.spec.ts",
+      "specFile": "gen_auth.spec.ts",
+      "tier": "tier1-smoke",
+      "riskScore": 100,
+      "reasons": [
+        "mandatory-smoke-floor"
+      ]
+    }
+  ],
+  "tier2ImpactedSpecs": [
+    {
+      "specPath": "tests/eventhub/ui/booking.spec.ts",
+      "specFile": "booking.spec.ts",
+      "tier": "tier2-impacted",
+      "riskScore": 120,
+      "reasons": [
+        "domain:bookings",
+        "tag:bookings",
+        "memory:recurring(5)"
+      ]
+    },
+    {
+      "specPath": "tests/eventhub/api/api-bookings.spec.ts",
+      "specFile": "api-bookings.spec.ts",
+      "tier": "tier2-impacted",
+      "riskScore": 110,
+      "reasons": [
+        "domain:bookings",
+        "tag:bookings",
+        "memory:recurring(2)"
+      ]
+    },
+    {
+      "specPath": "tests/eventhub/ui/gen_user-profile-my-bookings.spec.ts",
+      "specFile": "gen_user-profile-my-bookings.spec.ts",
+      "tier": "tier2-impacted",
+      "riskScore": 100,
+      "reasons": [
+        "domain:bookings",
+        "rtm:P1",
+        "memory:recurring(4)"
+      ]
+    },
+    {
+      "specPath": "tests/eventhub/api/gen_bookings.spec.ts",
+      "specFile": "gen_bookings.spec.ts",
+      "tier": "tier2-impacted",
+      "riskScore": 80,
+      "reasons": [
+        "domain:bookings",
+        "memory:recurring(5)"
+      ]
+    },
+    {
+      "specPath": "tests/eventhub/ui/gen_booking-flow.spec.ts",
+      "specFile": "gen_booking-flow.spec.ts",
+      "tier": "tier2-impacted",
+      "riskScore": 80,
+      "reasons": [
+        "domain:bookings",
+        "memory:recurring(10)"
+      ]
+    }
+  ],
+  "tier3DeferredSpecs": [
+    {
+      "specPath": "tests/eventhub/api/api-events.spec.ts",
+      "specFile": "api-events.spec.ts",
+      "tier": "tier3-deferred"
+    },
+    {
+      "specPath": "tests/eventhub/api/gen_events.spec.ts",
+      "specFile": "gen_events.spec.ts",
+      "tier": "tier3-deferred"
+    },
+    {
+      "specPath": "tests/eventhub/api/gen_performance.spec.ts",
+      "specFile": "gen_performance.spec.ts",
+      "tier": "tier3-deferred"
+    },
+    {
+      "specPath": "tests/eventhub/ui/admin-events.spec.ts",
+      "specFile": "admin-events.spec.ts",
+      "tier": "tier3-deferred"
+    },
+    {
+      "specPath": "tests/eventhub/ui/events.spec.ts",
+      "specFile": "events.spec.ts",
+      "tier": "tier3-deferred"
+    },
+    {
+      "specPath": "tests/eventhub/ui/gen_accessibility.spec.ts",
+      "specFile": "gen_accessibility.spec.ts",
+      "tier": "tier3-deferred"
+    },
+    {
+      "specPath": "tests/eventhub/ui/gen_admin-functions.spec.ts",
+      "specFile": "gen_admin-functions.spec.ts",
+      "tier": "tier3-deferred"
+    },
+    {
+      "specPath": "tests/eventhub/ui/gen_error-handling.spec.ts",
+      "specFile": "gen_error-handling.spec.ts",
+      "tier": "tier3-deferred"
+    },
+    {
+      "specPath": "tests/eventhub/ui/gen_event-details-page.spec.ts",
+      "specFile": "gen_event-details-page.spec.ts",
+      "tier": "tier3-deferred"
+    },
+    {
+      "specPath": "tests/eventhub/ui/gen_home-page-events-listing.spec.ts",
+      "specFile": "gen_home-page-events-listing.spec.ts",
+      "tier": "tier3-deferred"
+    },
+    {
+      "specPath": "tests/eventhub/ui/gen_performance.spec.ts",
+      "specFile": "gen_performance.spec.ts",
+      "tier": "tier3-deferred"
+    },
+    {
+      "specPath": "tests/eventhub/ui/gen_responsive-design.spec.ts",
+      "specFile": "gen_responsive-design.spec.ts",
+      "tier": "tier3-deferred"
+    }
+  ],
+  "unauthoredGaps": [
+    {
+      "source": "app-diff",
+      "acId": "NEW-bookings-waitlist",
+      "story": "/bookings/waitlist",
+      "priority": "P1",
+      "reason": "Route /bookings/waitlist detected in app diff but absent from openapi.json/rtm.json"
+    },
+    {
+      "source": "app-diff-modified",
+      "acId": "MOD-DELETE-bookings-id",
+      "story": "DELETE /bookings/:id",
+      "priority": "P1",
+      "reason": "Existing route DELETE /bookings/:id behavior modified in diff; review for new boundary/negative cases"
+    }
+  ],
+  "recommendedTargets": [
+    "tests/eventhub/api/api-auth.spec.ts",
+    "tests/eventhub/api/api-health.spec.ts",
+    "tests/eventhub/api/gen_auth.spec.ts",
+    "tests/eventhub/api/gen_health.spec.ts",
+    "tests/eventhub/ui/auth.spec.ts",
+    "tests/eventhub/ui/gen_auth.spec.ts",
+    "tests/eventhub/ui/booking.spec.ts",
+    "tests/eventhub/api/api-bookings.spec.ts",
+    "tests/eventhub/ui/gen_user-profile-my-bookings.spec.ts",
+    "tests/eventhub/api/gen_bookings.spec.ts",
+    "tests/eventhub/ui/gen_booking-flow.spec.ts"
+  ],
+  "playwrightCommand": "npx playwright test --project=chromium tests/eventhub/api/api-auth.spec.ts tests/eventhub/api/api-health.spec.ts tests/eventhub/api/gen_auth.spec.ts tests/eventhub/api/gen_health.spec.ts tests/eventhub/ui/auth.spec.ts tests/eventhub/ui/gen_auth.spec.ts tests/eventhub/ui/booking.spec.ts tests/eventhub/api/api-bookings.spec.ts tests/eventhub/ui/gen_user-profile-my-bookings.spec.ts tests/eventhub/api/gen_bookings.spec.ts tests/eventhub/ui/gen_booking-flow.spec.ts"
+}

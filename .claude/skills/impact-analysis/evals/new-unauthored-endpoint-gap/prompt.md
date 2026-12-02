@@ -1,0 +1,1 @@
+Run `@impact-analyzer` with a unified patch (`--app-diff`) adding `router.post('/bookings/waitlist', ...)` in `src/routes/bookings.ts` that is not yet in `openapi.json` or `rtm.json`. Verify `unauthoredGaps` captures the new route and `routeToPlannerGenerator` is `true`.

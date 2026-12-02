@@ -34,7 +34,7 @@ Use `.agents/skills/orchestrator/scripts/orchestrator.ps1` to invoke the orchest
 
 | PowerShell Parameter | `orchestrate.ts` Flag | Description | Example |
 |---|---|---|---|
-| `-Workflow` | `<stage>` (positional) | `planner`, `planner-only`, `generator`, `review`, `heal`, `rca`, `manual-review`, `full`, `route` | `-Workflow full` |
+| `-Workflow` | `<stage>` (positional) | `impact`, `planner`, `planner-only`, `generator`, `review`, `heal`, `rca`, `manual-review`, `full`, `route` | `-Workflow full` |
 | `-RequirementsPath` | `--requirements` | Path to requirements markdown | `-RequirementsPath artifacts/inputs/requirements.md` |
 | `-OpenApiPath` | `--openapi` | Path to OpenAPI JSON spec | `-OpenApiPath artifacts/inputs/openapi.json` |
 | `-VariantMode` | `--variant-mode` | Variant generation mode: `automatic` (default) or `manual` | `-VariantMode automatic` |
@@ -43,7 +43,7 @@ Use `.agents/skills/orchestrator/scripts/orchestrator.ps1` to invoke the orchest
 | `-ReviewerIntegration` | `--reviewer-integration` | Enable reviewer stage after gap clearance (default: `true`) | `-ReviewerIntegration true` |
 | `-MaxHealingAttempts` | `--maxAttempts` | Max healing attempts per test (default: `2`) | `-MaxHealingAttempts 2` |
 | `-RunPlaywright` | `--run-playwright` | Execute live Playwright tests (`true` \| `false`, default: `false`) | `-RunPlaywright true` |
-| `-PlaywrightScope` | `--playwright-scope` | Live test scope (`generated` \| `all`, default: `generated`) | `-PlaywrightScope generated` |
+| `-PlaywrightScope` | `--playwright-scope` | Live test scope (`generated` \| `all` \| `impacted`, default: `generated`) | `-PlaywrightScope generated` |
 | `-MaxDurationMs` | `--max-duration-ms` | Hard pipeline latency budget in ms (default: `300000`) | `-MaxDurationMs 300000` |
 | `-MaxTokens` | `--max-tokens` | Hard token expenditure budget (default: `100000`) | `-MaxTokens 100000` |
 | `-StatePath` | `--statePath` | Path to persist orchestrator state | `-StatePath artifacts/outputs/sprint1/orchestrator-state.json` |

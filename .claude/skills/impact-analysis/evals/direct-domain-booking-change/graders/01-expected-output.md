@@ -1,0 +1,5 @@
+- `mode` equals `"targeted"` and `coreEscalation` equals `false`
+- `impactedDomains` includes `"bookings"`
+- `tier1SmokeSpecs` includes `api-health.spec.ts`, `gen_health.spec.ts`, `api-auth.spec.ts`, `gen_auth.spec.ts`
+- `tier2ImpactedSpecs` includes `booking.spec.ts`, `api-bookings.spec.ts`, `gen_bookings.spec.ts`, `gen_booking-flow.spec.ts`
+- `tier3DeferredSpecs` is non-empty (unrelated P2 specs skipped)

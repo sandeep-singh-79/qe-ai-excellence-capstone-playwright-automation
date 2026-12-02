@@ -79,13 +79,17 @@ interface CliConfig {
   maxAttempts: number;
   writeSpecs: boolean;
   runPlaywright: boolean;
-  playwrightScope: 'generated' | 'all';
+  playwrightScope: 'generated' | 'all' | 'impacted';
   phase: 'triage' | 'final';
   memoryPath: string;
   maxDurationMs: number;
   maxTokensBudget: number;
   tokensUsed: number;
   failuresPath: string;
+  changedFilesPath?: string;
+  appDiffPath?: string;
+  appRepo?: string;
+  baseRef?: string;
 }
 
 // ============================================================
@@ -174,7 +178,11 @@ function parseCliArgs(argv: string[]): CliConfig {
     maxAttempts: Math.max(1, parseInt(opts.get('maxAttempts') || '2', 10) || 2),
     writeSpecs: opts.get('write-specs') !== 'false',
     runPlaywright: opts.get('run-playwright') === 'true',
-    playwrightScope: opts.get('playwright-scope') === 'all' ? 'all' : 'generated',
+    playwrightScope: opts.get('playwright-scope') === 'all'
+      ? 'all'
+      : opts.get('playwright-scope') === 'impacted'
+        ? 'impacted'
+        : 'generated',
     phase: opts.get('phase') === 'triage' ? 'triage' : 'final',
     memoryPath: path.resolve(PROJECT_ROOT, opts.get('memory') || path.join(artifactsDir, 'memory.jsonl')),
     maxDurationMs: Math.max(1000, parseInt(opts.get('max-duration-ms') || '300000', 10) || 300000),
@@ -183,7 +191,11 @@ function parseCliArgs(argv: string[]): CliConfig {
     failuresPath: path.resolve(
       PROJECT_ROOT,
       opts.get('failures') || path.join(sprintOutputsDir, 'review-findings.json')
-    )
+    ),
+    ...(opts.get('changed-files') ? { changedFilesPath: path.resolve(PROJECT_ROOT, opts.get('changed-files')!) } : {}),
+    ...(opts.get('app-diff') ? { appDiffPath: path.resolve(PROJECT_ROOT, opts.get('app-diff')!) } : {}),
+    ...(opts.get('app-repo') ? { appRepo: path.resolve(PROJECT_ROOT, opts.get('app-repo')!) } : {}),
+    ...(opts.get('base') ? { baseRef: opts.get('base')! } : {})
   };
 }
 
@@ -1286,7 +1298,19 @@ async function runHealerStage(cfg: CliConfig, pipelineStart = Date.now()) {
     }
 
     const targets: string[] = [];
-    if (cfg.playwrightScope === 'generated') {
+    if (cfg.playwrightScope === 'impacted') {
+      const impactJsonPath = path.join(sprintOutputsDir, 'impact-report.json');
+      const impactReport = readJsonSafe<{ recommendedTargets?: string[] }>(impactJsonPath, {});
+      for (const rel of impactReport.recommendedTargets || []) {
+        if (fs.existsSync(path.join(PLAYWRIGHT_DIR, rel))) {
+          targets.push(rel.replace(/\\/g, '/'));
+        }
+      }
+      if (targets.length === 0) {
+        console.warn(`  [Healer] No impacted targets found at ${impactJsonPath}; falling back to generated specs.`);
+      }
+    }
+    if (targets.length === 0 && (cfg.playwrightScope === 'generated' || cfg.playwrightScope === 'impacted')) {
       for (const sub of ['api', 'ui']) {
         const dir = path.join(cfg.specsDir, sub);
         if (fs.existsSync(dir)) {
@@ -1297,7 +1321,7 @@ async function runHealerStage(cfg: CliConfig, pipelineStart = Date.now()) {
           }
         }
       }
-    } else {
+    } else if (cfg.playwrightScope === 'all') {
       targets.push('tests/eventhub');
     }
 
@@ -1358,8 +1382,10 @@ async function runHealerStage(cfg: CliConfig, pipelineStart = Date.now()) {
   const priorFailedKeys = new Set(priorByKey.keys());
 
   const filesWithFindings = new Set(findings.map(f => f.file));
+  const rtmMatchedSpecs = new Set<string>();
   for (const entry of rtm) {
     if (entry.specFile && filesWithFindings.has(entry.specFile)) {
+      rtmMatchedSpecs.add(entry.specFile);
       entry.status = 'needs-human';
       rtmUpdates.push({ acId: entry.acId, status: 'needs-human', reason: 'Reviewer findings require attention' });
       continue;
@@ -1368,6 +1394,7 @@ async function runHealerStage(cfg: CliConfig, pipelineStart = Date.now()) {
     if (playwrightExecuted && entry.specFile) {
       const stats = specResultsMap.get(entry.specFile);
       if (stats) {
+        rtmMatchedSpecs.add(entry.specFile);
         const matchingTests = stats.tests.filter(t => matchesAcTitle(t.title, entry.acId));
         const acFailed = matchingTests.length > 0
           ? matchingTests.some(t => !t.passed)
@@ -1414,7 +1441,40 @@ async function runHealerStage(cfg: CliConfig, pipelineStart = Date.now()) {
       }
     }
   }
-  writeJson(cfg.rtmPath, rtm);
+  if (playwrightExecuted) {
+    for (const [specFile, stats] of specResultsMap.entries()) {
+      if (rtmMatchedSpecs.has(specFile)) continue;
+      testsFixed += stats.passed;
+      for (const t of stats.tests.filter(x => !x.passed)) {
+        const errMsg = t.error || stats.errors[0] || `Live Playwright test failed (${t.title})`;
+        const triage = triageBySpec.get(specFile);
+        const cat = triage?.category || classifyErrorText(errMsg);
+        const seenInMemory = priorFailedKeys.has(`${specFile}::${cat}`);
+        if (triage?.healerAction === 'skip' || cat === 'infra-flake' || cat === 'environment') {
+          testsSkipped++;
+        } else {
+          testsHealed.push({
+            acId: t.title,
+            specFile,
+            failureCategory: cat,
+            healerAction: triage?.healerAction || 'heal',
+            seenInMemory,
+            fixApplied: seenInMemory
+              ? `[Memory guard: prior unresolved ${cat}] ${errMsg}`
+              : errMsg,
+            testPasses: false,
+            finalStatus: 'needs-human'
+          });
+        }
+      }
+    }
+  }
+
+  if (cfg.playwrightScope !== 'impacted') {
+    writeJson(cfg.rtmPath, rtm);
+  } else {
+    console.log('  [Healer] Skipped mutating shared rtm.json under --playwright-scope impacted.');
+  }
 
   const recordedSpecKeys = new Set<string>();
   for (const th of testsHealed) {
@@ -1457,6 +1517,7 @@ async function runHealerStage(cfg: CliConfig, pipelineStart = Date.now()) {
     runId: `heal-${now}`,
     timestamp: now,
     summary: {
+      scope: cfg.playwrightScope,
       totalTests: totalHandled,
       testsFixed,
       testsSkipped,
@@ -1544,6 +1605,43 @@ async function runRcaStage(cfg: CliConfig, phase: 'triage' | 'final' = cfg.phase
 }
 
 // ============================================================
+// Stage 0: Impact Analysis (@impact-analyzer / @impact-analysis)
+// ============================================================
+
+async function runImpactStage(cfg: CliConfig) {
+  const sprintOutputsDir = path.join(cfg.artifactsDir, 'outputs', `sprint${cfg.sprint}`);
+  const outJsonPath = path.join(sprintOutputsDir, 'impact-report.json');
+  const outMdPath = path.join(sprintOutputsDir, 'impact-report.md');
+  const scriptPath = path.join(PROJECT_ROOT, '.claude', 'skills', 'impact-analysis', 'scripts', 'analyze-impact.mjs');
+
+  const extraArgs: string[] = [];
+  if (cfg.changedFilesPath) extraArgs.push(`--changed-files "${cfg.changedFilesPath}"`);
+  if (cfg.appDiffPath) extraArgs.push(`--app-diff "${cfg.appDiffPath}"`);
+  if (cfg.appRepo) extraArgs.push(`--app-repo "${cfg.appRepo}"`);
+  if (cfg.baseRef) extraArgs.push(`--base "${cfg.baseRef}"`);
+
+  execSync(
+    `node "${scriptPath}" --rtm "${cfg.rtmPath}" --openapi "${cfg.openapiPath}" --memory "${cfg.memoryPath}" --tests-dir "${cfg.specsDir}" --out-json "${outJsonPath}" --out-md "${outMdPath}" ${extraArgs.join(' ')}`,
+    { cwd: PROJECT_ROOT, stdio: 'inherit' }
+  );
+
+  const report = readJsonSafe<any>(outJsonPath, { summary: {} });
+  return {
+    status: 'completed' as const,
+    mode: report.mode || 'fallback-full',
+    coreEscalation: Boolean(report.coreEscalation),
+    impactedDomains: report.impactedDomains || [],
+    selectedSpecsCount: report.summary?.selectedSpecsCount || 0,
+    tier1SmokeCount: report.summary?.tier1SmokeCount || 0,
+    tier2ImpactedCount: report.summary?.tier2ImpactedCount || 0,
+    tier3DeferredCount: report.summary?.tier3DeferredCount || 0,
+    unauthoredGapsCount: report.summary?.unauthoredGapsCount || 0,
+    outJsonPath,
+    outMdPath
+  };
+}
+
+// ============================================================
 // Pipeline Execution & Reporting
 // ============================================================
 
@@ -1563,6 +1661,7 @@ async function runFullPipeline(cfg: CliConfig) {
   let budgetExceeded = false;
   const memoryBefore = loadMemory(cfg.memoryPath).length;
 
+  let impactResult: any = null;
   let plannerResult: any = null;
   let generatorResult: any = null;
   let reviewResult: any = null;
@@ -1587,6 +1686,16 @@ async function runFullPipeline(cfg: CliConfig) {
     iteration++;
     console.log(`\n--- Pipeline Iteration ${iteration}/${maxIter} ---`);
 
+    if (
+      iteration === 1 &&
+      (cfg.changedFilesPath || cfg.appDiffPath || cfg.appRepo || cfg.playwrightScope === 'impacted') &&
+      checkGuardrails('impact')
+    ) {
+      console.log('─ PHASE 0: IMPACT ANALYSIS ─');
+      const tImp = Date.now();
+      impactResult = { ...(await runImpactStage(cfg)), durationMs: Date.now() - tImp };
+    }
+
     if (!checkGuardrails('planner')) break;
     console.log('─ PHASE 1: PLANNER ─');
     let t0 = Date.now();
@@ -1609,21 +1718,27 @@ async function runFullPipeline(cfg: CliConfig) {
       let prevGaps = Infinity;
       while (gapIter < cfg.maxGapIterations) {
         gapIter++;
-        const gapReport = readJsonSafe<any>(generatorResult.gapReportPath, { gapsDetected: 0 });
-        if (gapReport.gapsDetected === 0) {
+        const gapReport = readJsonSafe<any>(generatorResult.gapReportPath, { gapsDetected: 0, gaps: [] });
+        const impactGapCount = impactResult?.unauthoredGapsCount || 0;
+        const totalGaps = (gapReport.gapsDetected || 0) + impactGapCount;
+        if (totalGaps === 0) {
           console.log(`  [GapLoop] Iteration ${gapIter}: 0 gaps remaining.`);
           break;
         }
+        if (impactGapCount > 0 && (gapReport.gapsDetected || 0) === 0) {
+          console.log(`  [GapLoop] Iteration ${gapIter}: ${impactGapCount} unauthored app-diff gap(s) flagged by @impact-analyzer for @planner/@generator.`);
+          break;
+        }
         if (cfg.variantMode === 'manual') {
-          console.log(`  [GapLoop] Iteration ${gapIter}: variant-mode=manual (${gapReport.gapsDetected} gaps reported for approval).`);
+          console.log(`  [GapLoop] Iteration ${gapIter}: variant-mode=manual (${totalGaps} gaps reported for approval).`);
           break;
         }
-        if (gapReport.gapsDetected >= prevGaps) {
-          console.log(`  [GapLoop] Iteration ${gapIter}: ${gapReport.gapsDetected} gaps unchanged; stopping loop.`);
+        if (totalGaps >= prevGaps) {
+          console.log(`  [GapLoop] Iteration ${gapIter}: ${totalGaps} gaps unchanged; stopping loop.`);
           break;
         }
-        prevGaps = gapReport.gapsDetected;
-        console.log(`  [GapLoop] Iteration ${gapIter}: re-running generator for ${gapReport.gapsDetected} gaps...`);
+        prevGaps = totalGaps;
+        console.log(`  [GapLoop] Iteration ${gapIter}: re-running generator for ${totalGaps} gaps...`);
         t0 = Date.now();
         generatorResult = { ...(await runGeneratorStage(cfg, true)), durationMs: Date.now() - t0 };
       }
@@ -1661,10 +1776,11 @@ async function runFullPipeline(cfg: CliConfig) {
   const pipelineDurationMs = Date.now() - pipelineStart;
   const now = new Date().toISOString();
   const reportPath = path.join(cfg.artifactsDir, 'outputs', `sprint${cfg.sprint}`, 'summary-report.md');
+  const unauthoredGapsCount = impactResult?.unauthoredGapsCount || 0;
   const overallStatus =
     durationExceeded || budgetExceeded
       ? 'aborted-guardrail'
-      : reviewResult?.failed > 0 || healerResult?.needsHuman > 0
+      : reviewResult?.failed > 0 || healerResult?.needsHuman > 0 || unauthoredGapsCount > 0
         ? 'partial'
         : 'success';
 
@@ -1696,6 +1812,7 @@ async function runFullPipeline(cfg: CliConfig) {
       memoryEntriesRead: memoryBefore,
       memoryEntriesWritten: memoryAfter - memoryBefore
     },
+    ...(impactResult ? { impact: impactResult } : {}),
     planner: plannerResult,
     generator: generatorResult,
     review: reviewResult,
@@ -1706,6 +1823,7 @@ async function runFullPipeline(cfg: CliConfig) {
       reviewPassRate: reviewResult?.passRate || 'N/A',
       healRate: healerResult?.healRate || 'N/A',
       rcaClusters: rcaResult?.totalClusters || 0,
+      unauthoredGapsCount,
       pipelineDurationMs,
       overallStatus
     },
@@ -1747,7 +1865,7 @@ async function runFullPipeline(cfg: CliConfig) {
 
 async function main() {
   const cfg = parseCliArgs(process.argv.slice(2));
-  const validStages = ['planner', 'planner-only', 'generator', 'review', 'heal', 'healer', 'rca', 'manual-review', 'full', 'route'];
+  const validStages = ['impact', 'planner', 'planner-only', 'generator', 'review', 'heal', 'healer', 'rca', 'manual-review', 'full', 'route'];
 
   if (!cfg.stage || !validStages.includes(cfg.stage)) {
     console.error(`Usage: npx tsx scripts/orchestrate.ts <${validStages.join('|')}> [options]`);
@@ -1755,6 +1873,19 @@ async function main() {
   }
 
   console.log(`\nORCHESTRATOR — Stage: ${cfg.stage} (Sprint ${cfg.sprint})`);
+
+  if (cfg.stage === 'impact') {
+    const t0 = Date.now();
+    const impactResult = { ...(await runImpactStage(cfg)), durationMs: Date.now() - t0 };
+    writeJson(cfg.statePath, {
+      runId: `orchestrator-impact-${new Date().toISOString()}`,
+      timestamp: new Date().toISOString(),
+      workflow: 'impact',
+      impact: impactResult,
+      overallStatus: 'success'
+    });
+    return;
+  }
 
   if (cfg.stage === 'route') {
     const decision = evaluateWorkflowRouter(cfg, cfg.maxIterations);

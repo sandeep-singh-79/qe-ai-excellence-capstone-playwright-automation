@@ -34,14 +34,14 @@ src/eventhub/
     components/      reusable UI pieces (Form, NavBar, ConfirmDialog)
     pages/           one class per page, extending BasePage
   api/               api-fixtures.ts (custom `test` for API specs: `api` / `authedApi`, no browser), ApiClient, per-endpoint API classes, builders, data layer (see api-layer-conventions.md)
-tests/eventhub/      specs (one file per feature area; generated specs use `gen_<NN>_<slug>.spec.ts`); tests/eventhub/api/ runs in the `api-regression` CI job
+tests/eventhub/      specs (one file per feature area; generated specs use `gen_<domain>.spec.ts`); tests/eventhub/api/ runs in the `api-regression` CI job
 artifacts/           agentic QA inputs & outputs
   inputs/            requirements.md, openapi.json
   rtm/rtm.json       cross-sprint Requirements Traceability Matrix
   memory.jsonl       persistent execution & healing memory across runs
-  outputs/sprint<N>/ planner/, generator/, manual-cases.json, review-findings.json, healer-analysis.json, rca-report.json, rca-report.md, orchestrator-state.json, summary-report.md
+  outputs/sprint<N>/ planner/, generator/, manual-cases.json, review-findings.json, healer-analysis.json, rca-report.json, rca-report.md, impact-report.json, impact-report.md, orchestrator-state.json, summary-report.md
 scripts/
-  orchestrate.ts     deterministic pipeline runner (`npx tsx scripts/orchestrate.ts <stage> [--run-playwright true] [--playwright-scope generated|all]`)
+  orchestrate.ts     deterministic pipeline runner (`npx tsx scripts/orchestrate.ts <stage> [--run-playwright true] [--playwright-scope generated|all|impacted]`)
 .claude/             canonical agent definitions (`agents/*.md`) and skills (`skills/*/`)
 .agents/             thin OpenCode/Antigravity wrappers pointing to `.claude/`
 .github/workflows/   regression.yml (matrix) + helper-*.yml (reusable)

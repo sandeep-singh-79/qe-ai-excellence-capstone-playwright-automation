@@ -180,9 +180,23 @@ function main() {
     rtmBySpec.set(entry.specFile, list);
   }
 
+  const healerStatusByAc = new Map();
+  for (const u of healer.rtmUpdates || []) {
+    if (u.acId && u.status) healerStatusByAc.set(u.acId, u.status);
+  }
+  const healerFailedSpecs = new Set((healer.testsHealed || []).map(t => t.specFile).filter(Boolean));
+  const useLiveHealerScope = phase === 'final' && healer.summary?.scope === 'impacted';
+
   const activeFailures = phase !== 'final'
     ? rawFailures
     : rawFailures.filter(f => {
+        if (useLiveHealerScope) {
+          if (healerFailedSpecs.has(f.specFile)) return true;
+          for (const [acId, st] of healerStatusByAc.entries()) {
+            if (matchesAcTitle(f.testTitle, acId)) return st !== 'done';
+          }
+          return true;
+        }
         const specEntries = rtmBySpec.get(f.specFile) || [];
         if (specEntries.length === 0) return true;
         const matched = specEntries.filter(e => matchesAcTitle(f.testTitle, e.acId));

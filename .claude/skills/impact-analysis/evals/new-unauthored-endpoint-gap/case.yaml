@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-unauthored-endpoint-gap
+expected_outcome: |
+  Parses unified git diff adding a new /bookings/waitlist route absent from openapi.json and rtm.json, flags it in unauthoredGaps, and sets summary.routeToPlannerGenerator true so @planner and @generator author coverage before execution.

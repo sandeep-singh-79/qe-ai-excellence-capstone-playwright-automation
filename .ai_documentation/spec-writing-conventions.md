@@ -73,6 +73,7 @@ test.describe('Feature name', { tag: '@feature_name' }, () => {
 | `@api_events` | `api/api-events.spec.ts` | yes (`api-regression` job) |
 | `@api_bookings` | `api/api-bookings.spec.ts` | yes (`api-regression` job) |
 | `@api_health` | `api/api-health.spec.ts` | yes (`api-regression` job) |
+| `@smoke` | critical happy-path / Tier 1 specs (optional cross-cutting tag) | no (used by `@impact-analyzer` Tier 1 smoke floor alongside `P1` RTM entries, `@api_health`, and `@auth`/`@api_auth`) |
 
 Keep this table in sync with the matrix in `.github/workflows/regression.yml`.
 

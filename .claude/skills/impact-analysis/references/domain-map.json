@@ -1,0 +1,105 @@
+{
+  "smokeFloor": {
+    "tags": ["@smoke", "@api_health", "@auth", "@api_auth"],
+    "includeRtmP1": false,
+    "alwaysIncludeSpecs": [
+      "tests/eventhub/api/api-health.spec.ts",
+      "tests/eventhub/api/gen_health.spec.ts",
+      "tests/eventhub/api/api-auth.spec.ts",
+      "tests/eventhub/api/gen_auth.spec.ts",
+      "tests/eventhub/ui/auth.spec.ts",
+      "tests/eventhub/ui/gen_auth.spec.ts"
+    ]
+  },
+  "corePatterns": [
+    "middleware/auth",
+    "src/auth",
+    "context/auth",
+    "components/navbar",
+    "components/header",
+    "components/layout",
+    "app/layout",
+    "config/",
+    "prisma/schema",
+    "db/schema",
+    "migrations/",
+    "package.json",
+    "openapi.json",
+    "api-client",
+    "utils/http"
+  ],
+  "domains": {
+    "auth": {
+      "keywords": ["auth", "login", "register", "signup", "password", "jwt", "token", "session", "/auth"],
+      "tags": ["@auth", "@api_auth", "@smoke"],
+      "specs": [
+        "tests/eventhub/api/api-auth.spec.ts",
+        "tests/eventhub/api/gen_auth.spec.ts",
+        "tests/eventhub/ui/auth.spec.ts",
+        "tests/eventhub/ui/gen_auth.spec.ts"
+      ]
+    },
+    "bookings": {
+      "keywords": ["booking", "bookings", "ticket", "checkout", "reservation", "/bookings"],
+      "tags": ["@booking", "@api_bookings"],
+      "specs": [
+        "tests/eventhub/api/api-bookings.spec.ts",
+        "tests/eventhub/api/gen_bookings.spec.ts",
+        "tests/eventhub/ui/booking.spec.ts",
+        "tests/eventhub/ui/gen_booking-flow.spec.ts",
+        "tests/eventhub/ui/gen_user-profile-my-bookings.spec.ts"
+      ]
+    },
+    "events": {
+      "keywords": ["event", "events", "listing", "catalog", "pagination", "/events"],
+      "tags": ["@events", "@api_events"],
+      "specs": [
+        "tests/eventhub/api/api-events.spec.ts",
+        "tests/eventhub/api/gen_events.spec.ts",
+        "tests/eventhub/ui/events.spec.ts",
+        "tests/eventhub/ui/gen_home-page-events-listing.spec.ts",
+        "tests/eventhub/ui/gen_event-details-page.spec.ts"
+      ]
+    },
+    "admin": {
+      "keywords": ["admin", "create-event", "update-event", "delete-event", "dashboard"],
+      "tags": ["@admin_event"],
+      "specs": [
+        "tests/eventhub/ui/admin-events.spec.ts",
+        "tests/eventhub/ui/gen_admin-functions.spec.ts",
+        "tests/eventhub/api/gen_events.spec.ts"
+      ]
+    },
+    "health": {
+      "keywords": ["health", "config", "feature-flag", "/health", "/config"],
+      "tags": ["@api_health", "@smoke"],
+      "specs": [
+        "tests/eventhub/api/api-health.spec.ts",
+        "tests/eventhub/api/gen_health.spec.ts"
+      ]
+    },
+    "accessibility": {
+      "keywords": ["a11y", "aria", "contrast", "wcag", "css", "theme", "styles"],
+      "tags": ["@ui"],
+      "specs": ["tests/eventhub/ui/gen_accessibility.spec.ts"]
+    },
+    "responsive": {
+      "keywords": ["responsive", "viewport", "mobile", "breakpoint", "tailwind"],
+      "tags": ["@ui"],
+      "specs": ["tests/eventhub/ui/gen_responsive-design.spec.ts"]
+    },
+    "error-handling": {
+      "keywords": ["error-boundary", "404", "not-found", "fallback", "error"],
+      "tags": ["@ui"],
+      "specs": ["tests/eventhub/ui/gen_error-handling.spec.ts"]
+    },
+    "performance": {
+      "keywords": ["perf", "cache", "bundle", "lazy", "lighthouse"],
+      "tags": ["@ui", "@api"],
+      "specs": [
+        "tests/eventhub/ui/gen_performance.spec.ts",
+        "tests/eventhub/api/gen_performance.spec.ts"
+      ]
+    }
+  }
+}

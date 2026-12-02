@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: direct-domain-booking-change
+expected_outcome: |
+  Selects Tier 1 mandatory smoke floor plus Tier 2 booking UI & API regression specs (booking.spec.ts, api-bookings.spec.ts, gen_bookings.spec.ts, gen_booking-flow.spec.ts, gen_user-profile-my-bookings.spec.ts), sets mode "targeted" and coreEscalation false, and defers unrelated P2 specs (e.g. gen_responsive-design.spec.ts) to Tier 3.

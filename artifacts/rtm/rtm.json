@@ -11,7 +11,7 @@
       "@Auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "POST--auth-register",
     "specFile": "gen_auth.spec.ts"
   },
@@ -27,7 +27,7 @@
       "@Auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "POST--auth-login",
     "specFile": "gen_auth.spec.ts"
   },
@@ -43,7 +43,7 @@
       "@Auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "GET--auth-me",
     "specFile": "gen_auth.spec.ts"
   },
@@ -59,7 +59,7 @@
       "@Bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "GET--bookings",
     "specFile": "gen_bookings.spec.ts"
   },
@@ -75,7 +75,7 @@
       "@Bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "POST--bookings",
     "specFile": "gen_bookings.spec.ts"
   },
@@ -91,7 +91,7 @@
       "@Bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "GET--bookings-ref--ref-",
     "specFile": "gen_bookings.spec.ts"
   },
@@ -107,7 +107,7 @@
       "@Bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "GET--bookings--id-",
     "specFile": "gen_bookings.spec.ts"
   },
@@ -123,7 +123,7 @@
       "@Bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "DELETE--bookings--id-",
     "specFile": "gen_bookings.spec.ts"
   },
@@ -139,7 +139,7 @@
       "@Events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "GET--events",
     "specFile": "gen_events.spec.ts"
   },
@@ -155,7 +155,7 @@
       "@Events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "POST--events",
     "specFile": "gen_events.spec.ts"
   },
@@ -171,7 +171,7 @@
       "@Events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "GET--events--id-",
     "specFile": "gen_events.spec.ts"
   },
@@ -187,7 +187,7 @@
       "@Events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "PUT--events--id-",
     "specFile": "gen_events.spec.ts"
   },
@@ -203,7 +203,7 @@
       "@Events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "DELETE--events--id-",
     "specFile": "gen_events.spec.ts"
   },
@@ -219,7 +219,7 @@
       "@Health"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "GET--health",
     "specFile": "gen_health.spec.ts"
   },
@@ -235,7 +235,7 @@
       "@Config"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "GET--config",
     "specFile": "gen_health.spec.ts"
   },
@@ -251,7 +251,7 @@
       "@auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-LOGIN-001",
     "specFile": "gen_auth.spec.ts"
   },
@@ -267,7 +267,7 @@
       "@auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-LOGIN-002",
     "specFile": "gen_auth.spec.ts"
   },
@@ -283,7 +283,7 @@
       "@auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-LOGIN-003",
     "specFile": "gen_auth.spec.ts"
   },
@@ -299,7 +299,7 @@
       "@auth"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-LOGIN-004",
     "specFile": "gen_auth.spec.ts"
   },
@@ -316,7 +316,7 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-HOME-001",
     "specFile": "gen_home-page-events-listing.spec.ts"
   },
@@ -332,7 +332,7 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-HOME-002",
     "specFile": "gen_home-page-events-listing.spec.ts"
   },
@@ -348,7 +348,7 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-HOME-003",
     "specFile": "gen_home-page-events-listing.spec.ts"
   },
@@ -364,7 +364,7 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-HOME-004",
     "specFile": "gen_home-page-events-listing.spec.ts"
   },
@@ -380,7 +380,7 @@
       "@events"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-HOME-005",
     "specFile": "gen_home-page-events-listing.spec.ts"
   },
@@ -397,7 +397,7 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-EVENT-001",
     "specFile": "gen_event-details-page.spec.ts"
   },
@@ -413,7 +413,7 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-EVENT-002",
     "specFile": "gen_event-details-page.spec.ts"
   },
@@ -429,7 +429,7 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-EVENT-003",
     "specFile": "gen_event-details-page.spec.ts"
   },
@@ -445,7 +445,7 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-EVENT-004",
     "specFile": "gen_event-details-page.spec.ts"
   },
@@ -461,7 +461,7 @@
       "@events"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-EVENT-005",
     "specFile": "gen_event-details-page.spec.ts"
   },
@@ -477,7 +477,7 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-BOOK-001",
     "specFile": "gen_booking-flow.spec.ts"
   },
@@ -493,7 +493,7 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-BOOK-002",
     "specFile": "gen_booking-flow.spec.ts"
   },
@@ -509,7 +509,7 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-BOOK-003",
     "specFile": "gen_booking-flow.spec.ts"
   },
@@ -525,7 +525,7 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-BOOK-004",
     "specFile": "gen_booking-flow.spec.ts"
   },
@@ -541,7 +541,7 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-BOOK-005",
     "specFile": "gen_booking-flow.spec.ts"
   },
@@ -558,7 +558,7 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-PROFILE-001",
     "specFile": "gen_user-profile-my-bookings.spec.ts"
   },
@@ -574,7 +574,7 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-PROFILE-002",
     "specFile": "gen_user-profile-my-bookings.spec.ts"
   },
@@ -590,7 +590,7 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-PROFILE-003",
     "specFile": "gen_user-profile-my-bookings.spec.ts"
   },
@@ -606,7 +606,7 @@
       "@bookings"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-PROFILE-004",
     "specFile": "gen_user-profile-my-bookings.spec.ts"
   },
@@ -622,7 +622,7 @@
       "@admin"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ADMIN-001",
     "specFile": "gen_admin-functions.spec.ts"
   },
@@ -638,7 +638,7 @@
       "@admin"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ADMIN-002",
     "specFile": "gen_admin-functions.spec.ts"
   },
@@ -654,7 +654,7 @@
       "@admin"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ADMIN-003",
     "specFile": "gen_admin-functions.spec.ts"
   },
@@ -670,7 +670,7 @@
       "@admin"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ADMIN-004",
     "specFile": "gen_admin-functions.spec.ts"
   },
@@ -685,7 +685,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-RESP-001",
     "specFile": "gen_responsive-design.spec.ts"
   },
@@ -700,7 +700,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-RESP-002",
     "specFile": "gen_responsive-design.spec.ts"
   },
@@ -715,7 +715,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-RESP-003",
     "specFile": "gen_responsive-design.spec.ts"
   },
@@ -730,7 +730,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-RESP-004",
     "specFile": "gen_responsive-design.spec.ts"
   },
@@ -745,7 +745,7 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ACC-001",
     "specFile": "gen_accessibility.spec.ts"
   },
@@ -760,7 +760,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ACC-002",
     "specFile": "gen_accessibility.spec.ts"
   },
@@ -775,7 +775,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ACC-003",
     "specFile": "gen_accessibility.spec.ts"
   },
@@ -790,7 +790,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ACC-004",
     "specFile": "gen_accessibility.spec.ts"
   },
@@ -805,7 +805,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ERR-001",
     "specFile": "gen_error-handling.spec.ts"
   },
@@ -820,7 +820,7 @@
       "@ui"
     ],
     "status": "needs-human",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ERR-002",
     "specFile": "gen_error-handling.spec.ts"
   },
@@ -835,7 +835,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ERR-003",
     "specFile": "gen_error-handling.spec.ts"
   },
@@ -850,7 +850,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-ERR-004",
     "specFile": "gen_error-handling.spec.ts"
   },
@@ -865,7 +865,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-PERF-001",
     "specFile": "gen_performance.spec.ts"
   },
@@ -880,7 +880,7 @@
       "@ui"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-PERF-002",
     "specFile": "gen_performance.spec.ts"
   },
@@ -895,7 +895,7 @@
       "@api"
     ],
     "status": "done",
-    "lastGenerated": "2026-11-30T12:42:20.973Z",
+    "lastGenerated": "2026-12-02T11:17:20.756Z",
     "manualCaseId": "AC-PERF-003",
     "specFile": "gen_performance.spec.ts"
   }

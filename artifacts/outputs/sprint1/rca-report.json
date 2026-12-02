@@ -1,97 +1,82 @@
 {
-  "runId": "rca-2026-11-30T12:43:50.810Z",
-  "timestamp": "2026-11-30T12:43:50.811Z",
+  "runId": "rca-2026-12-02T11:13:41.790Z",
+  "timestamp": "2026-12-02T11:13:41.792Z",
   "phase": "final",
   "summary": {
-    "totalFailedTests": 3,
+    "totalFailedTests": 2,
     "totalClusters": 2,
-    "healableClusters": 1,
-    "escalatedClusters": 1,
+    "healableClusters": 2,
+    "escalatedClusters": 0,
     "skippedClusters": 0
   },
   "clusters": [
     {
-      "clusterId": "RCA-002",
-      "category": "shared-locator-regression",
+      "clusterId": "RCA-001",
+      "category": "test-script-bug",
       "healerAction": "heal",
       "highestPriority": "P2",
       "memoryStatus": "known-recurring",
       "priorContext": {
-        "timestamp": "2026-11-30T12:33:54.725Z",
+        "timestamp": "2026-12-02T11:12:30.735Z",
         "decision": "heal",
-        "rationale": "Recurring shared-locator-regression already seen in prior memory (2026-11-30T12:26:20.972Z); avoid repeating failed fix.",
+        "rationale": "First observed test-script-bug in live Playwright run; eligible for targeted @healer patch.",
         "attemptedFix": "none (automated triage only; awaiting @healer patch)",
-        "notes": "RCA triage action=heal; inspect test-results error-context.md for gen_error-handling.spec.ts."
+        "notes": "RCA triage action=heal; inspect test-results error-context.md for api-bookings.spec.ts."
       },
-      "signature": "Error: expect(locator).toBeVisible() failed",
+      "signature": "TypeError: Cannot read properties of undefined (reading 'id')",
       "blastRadius": {
-        "failedTests": 2,
-        "affectedSpecsCount": 2,
-        "affectedACsCount": 2
+        "failedTests": 1,
+        "affectedSpecsCount": 1,
+        "affectedACsCount": 0
       },
       "affectedSpecs": [
-        "gen_error-handling.spec.ts",
-        "gen_home-page-events-listing.spec.ts"
+        "api-bookings.spec.ts"
       ],
-      "affectedACs": [
-        "AC-ERR-002",
-        "AC-HOME-005"
-      ],
+      "affectedACs": [],
       "evidence": [
         {
-          "specFile": "gen_error-handling.spec.ts",
-          "testTitle": "AC-ERR-002: Network error handling",
+          "specFile": "api-bookings.spec.ts",
+          "testTitle": "decrements available seats atomically after booking",
           "status": "failed",
-          "message": "Error: expect(locator).toBeVisible() failed |  | Locator: getByText(/error|failed|unable|no events/i).first() | Expected: visible",
-          "tracePath": "test-results/eventhub-ui-gen_error-hand-39a8f--002-Network-error-handling-chromium/trace.zip",
-          "screenshotPath": "test-results/eventhub-ui-gen_error-hand-39a8f--002-Network-error-handling-chromium/test-failed-1.png",
-          "errorContextPath": "test-results/eventhub-ui-gen_error-hand-39a8f--002-Network-error-handling-chromium/error-context.md"
-        },
-        {
-          "specFile": "gen_home-page-events-listing.spec.ts",
-          "testTitle": "AC-HOME-005: Pagination works correctly",
-          "status": "failed",
-          "message": "Error: expect(locator).toBeVisible() failed |  | Locator: getByRole('button', { name: /next/i }) | Expected: visible",
-          "tracePath": "test-results/eventhub-ui-gen_home-page--5b42f--Pagination-works-correctly-chromium/trace.zip",
-          "screenshotPath": "test-results/eventhub-ui-gen_home-page--5b42f--Pagination-works-correctly-chromium/test-failed-1.png",
-          "errorContextPath": "test-results/eventhub-ui-gen_home-page--5b42f--Pagination-works-correctly-chromium/error-context.md"
+          "message": "TypeError: Cannot read properties of undefined (reading 'id') | TypeError: Cannot read properties of undefined (reading 'id') |     at C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\tests\\eventhub\\api\\api-bookings.spec.ts:62:40 | TypeError: Cannot read properties of undefined (reading 'id')",
+          "tracePath": "test-results/eventhub-api-api-bookings--0d3f0-ts-atomically-after-booking-chromium/trace.zip",
+          "screenshotPath": null,
+          "errorContextPath": "test-results/eventhub-api-api-bookings--0d3f0-ts-atomically-after-booking-chromium/error-context.md"
         }
       ]
     },
     {
-      "clusterId": "RCA-001",
-      "category": "product-defect",
-      "healerAction": "escalate",
+      "clusterId": "RCA-002",
+      "category": "test-script-bug",
+      "healerAction": "heal",
       "highestPriority": "P2",
       "memoryStatus": "known-recurring",
       "priorContext": {
-        "timestamp": "2026-11-30T12:28:06.767Z",
-        "decision": "escalate",
-        "rationale": "RCA-001 (known-recurring): 1 test(s) across 1 spec(s).",
-        "attemptedFix": "",
-        "notes": "ACs: AC-ACC-001"
+        "timestamp": "2026-12-02T11:12:30.735Z",
+        "decision": "heal",
+        "rationale": "First observed test-script-bug in live Playwright run; eligible for targeted @healer patch.",
+        "attemptedFix": "none (automated triage only; awaiting @healer patch)",
+        "notes": "RCA triage action=heal; inspect test-results error-context.md for booking.spec.ts."
       },
-      "signature": "Error: expect(received).toBeGreaterThanOrEqual(expected)",
+      "signature": "TimeoutError: locator.click: Timeout <MS> exceeded. :: - waiting for getByRole('button', { name: '+', exact: true })",
       "blastRadius": {
         "failedTests": 1,
         "affectedSpecsCount": 1,
-        "affectedACsCount": 1
+        "affectedACsCount": 0
       },
       "affectedSpecs": [
-        "gen_accessibility.spec.ts"
+        "booking.spec.ts"
       ],
-      "affectedACs": [
-        "AC-ACC-001"
-      ],
+      "affectedACs": [],
       "evidence": [
         {
-          "specFile": "gen_accessibility.spec.ts",
-          "testTitle": "AC-ACC-001: Color contrast meets WCAG AA",
+          "specFile": "booking.spec.ts",
+          "testTitle": "total price follows the number of tickets selected",
           "status": "failed",
-          "message": "Error: expect(received).toBeGreaterThanOrEqual(expected) |  | Expected: >= 4.5 | Received:    1.0450258243709754",
-          "tracePath": "test-results/eventhub-ui-gen_accessibil-9daf2-olor-contrast-meets-WCAG-AA-chromium/trace.zip",
-          "screenshotPath": "test-results/eventhub-ui-gen_accessibil-9daf2-olor-contrast-meets-WCAG-AA-chromium/test-failed-1.png",
-          "errorContextPath": "test-results/eventhub-ui-gen_accessibil-9daf2-olor-contrast-meets-WCAG-AA-chromium/error-context.md"
+          "message": "TimeoutError: locator.click: Timeout 10000ms exceeded. | Call log: |   - waiting for getByRole('button', { name: '+', exact: true }) |     - locator resolved to <button disabled type=\"button\" class=\"w-9 h-9 rounded-lg border border-gray-300 flex items-center justify-center text-lg font-bold hover:bg-gray-100 transition-colors disabled:opacity-40\">+</button>",
+          "tracePath": "test-results/eventhub-ui-booking-Bookin-d2056--number-of-tickets-selected-chromium/trace.zip",
+          "screenshotPath": "test-results/eventhub-ui-booking-Bookin-d2056--number-of-tickets-selected-chromium/test-failed-1.png",
+          "errorContextPath": "test-results/eventhub-ui-booking-Bookin-d2056--number-of-tickets-selected-chromium/error-context.md"
         }
       ]
     }
