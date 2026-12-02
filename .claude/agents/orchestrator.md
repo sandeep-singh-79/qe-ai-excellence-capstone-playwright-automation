@@ -17,7 +17,7 @@ All inputs are provided as strings within the delegation context, plus CLI argum
 |-------|------|-------------|
 | `--sprint` | number (CLI argument, default: `1`) | Sprint number to organize workflow output. Affects planner scenarios JSON location; generator/healer write to convention-based folders (UI specs to `tests/eventhub/`, API specs to `tests/eventhub/api/` as determined by agent classification). |
 | `--artifacts-dir` | string (CLI argument, default: `playwright-automation/artifacts`) | Base artifacts directory for all output paths. All agent outputs are organized under this directory: `artifacts/inputs/`, `artifacts/tests/eventhub/`, `artifacts/rtm/`. |
-| `stage` | string | Required. One of: `planner`, `generator`, `review`, `heal`, `full`, `manual-review`, `planner-only` |
+| `stage` | string | Required. One of: `critique`, `impact`, `planner`, `generator`, `review`, `heal`, `rca`, `release-gate`, `full`, `manual-review`, `planner-only`, `route` |
 | `--artifacts-dir` | string (CLI argument, default: `playwright-automation/artifacts`) | Base artifacts directory for all output paths. All agent outputs are organized under this directory: `artifacts/inputs/`, `artifacts/tests/eventhub/`, `artifacts/rtm/`. |
 | `--mode` | string (CLI argument, default: `"both"`) | Output mode: `"manual"` — generator produces only manual cases; `"both"` (default) — generator produces manual cases + specs + rtmEntries; `"specs"` — generator produces only `.spec.ts` files. |
 | `--source` | string (CLI argument, default: `"spec"`) | Review source mode: `"spec"` — apply full 14‑rule adversarial suite; `"manual"` — apply relaxed manual‑case principles. |
@@ -226,8 +226,8 @@ Return ONLY a valid JSON object with this structure:
 
 ## Delegation Map
 
-- **Delegates to**: `@planner`, `@generator`, `@reviewer`, `@healer`, `@rca` (specialist agents)
-- **Consults**: `.claude/skills/` for `workflow-router`, `rca-clustering`, `failure-analysis`, and `git-commit` wrappers
+- **Delegates to**: `@requirements-critic` (optional shift-left), `@impact-analyzer` (optional PR diff scoping), `@planner`, `@generator`, `@reviewer`, `@healer`, `@rca` (specialist agents)
+- **Consults**: `.claude/skills/` for `workflow-router`, `requirements-critic`, `impact-analysis`, `rca-clustering`, `failure-analysis`, and `git-commit` wrappers; runs deterministic `release-gate` (`scripts/orchestrate.ts release-gate`) before final `exit` to emit `release-gate.json` and `release-gate.md` for HITL sign-off.
 - **Reports to**: Team member C (Orchestration Lead) and `plan.md` exit checkpoint
 
 ## Example Invocations

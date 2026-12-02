@@ -90,6 +90,9 @@ interface CliConfig {
   appDiffPath?: string;
   appRepo?: string;
   baseRef?: string;
+  critique: boolean;
+  gateReviewMin: number;
+  gatePassMin: number;
 }
 
 // ============================================================
@@ -195,7 +198,10 @@ function parseCliArgs(argv: string[]): CliConfig {
     ...(opts.get('changed-files') ? { changedFilesPath: path.resolve(PROJECT_ROOT, opts.get('changed-files')!) } : {}),
     ...(opts.get('app-diff') ? { appDiffPath: path.resolve(PROJECT_ROOT, opts.get('app-diff')!) } : {}),
     ...(opts.get('app-repo') ? { appRepo: path.resolve(PROJECT_ROOT, opts.get('app-repo')!) } : {}),
-    ...(opts.get('base') ? { baseRef: opts.get('base')! } : {})
+    ...(opts.get('base') ? { baseRef: opts.get('base')! } : {}),
+    critique: opts.get('critique') === 'true',
+    gateReviewMin: Math.min(100, Math.max(0, parseFloat(opts.get('gate-review-min') || '95') || 95)),
+    gatePassMin: Math.min(100, Math.max(0, parseFloat(opts.get('gate-pass-min') || '90') || 90))
   };
 }
 
@@ -1642,6 +1648,171 @@ async function runImpactStage(cfg: CliConfig) {
 }
 
 // ============================================================
+// Stage -1: Requirements Critic (@requirements-critic)
+// ============================================================
+
+async function runCritiqueStage(cfg: CliConfig) {
+  const sprintOutputsDir = path.join(cfg.artifactsDir, 'outputs', `sprint${cfg.sprint}`);
+  const outJsonPath = path.join(sprintOutputsDir, 'requirements-critique.json');
+  const outMdPath = path.join(sprintOutputsDir, 'requirements-critique.md');
+  const scriptPath = path.join(PROJECT_ROOT, '.claude', 'skills', 'requirements-critic', 'scripts', 'critique-requirements.mjs');
+
+  execSync(
+    `node "${scriptPath}" --requirements "${cfg.requirementsPath}" --openapi "${cfg.openapiPath}" --out-json "${outJsonPath}" --out-md "${outMdPath}"`,
+    { cwd: PROJECT_ROOT, stdio: 'inherit' }
+  );
+
+  const report = readJsonSafe<any>(outJsonPath, { summary: {} });
+  return {
+    status: 'completed' as const,
+    verdict: report.verdict || 'ready',
+    readinessScore: typeof report.readinessScore === 'number' ? report.readinessScore : 100,
+    totalFindings: report.summary?.totalFindings || 0,
+    highCount: report.summary?.highCount || 0,
+    mediumCount: report.summary?.mediumCount || 0,
+    outJsonPath,
+    outMdPath
+  };
+}
+
+// ============================================================
+// Stage 7: Deterministic Release Gate + HITL Summary
+// ============================================================
+
+function evaluateReleaseGate(
+  cfg: CliConfig,
+  ctx?: {
+    durationExceeded?: boolean;
+    budgetExceeded?: boolean;
+    reviewPassRate?: string;
+    healRate?: string;
+    liveExecuted?: boolean;
+    unauthoredGapsCount?: number;
+  }
+) {
+  const sprintOutputsDir = path.join(cfg.artifactsDir, 'outputs', `sprint${cfg.sprint}`);
+  const stateJson = readJsonSafe<any>(cfg.statePath, {});
+  const rcaJson = readJsonSafe<any>(path.join(sprintOutputsDir, 'rca-report.json'), { clusters: [] });
+  const impactJson = readJsonSafe<any>(path.join(sprintOutputsDir, 'impact-report.json'), { summary: {} });
+  const critiqueJson = readJsonSafe<any>(path.join(sprintOutputsDir, 'requirements-critique.json'), { summary: {} });
+
+  const durationExceeded = ctx?.durationExceeded ?? Boolean(stateJson.guardrails?.durationExceeded);
+  const budgetExceeded = ctx?.budgetExceeded ?? Boolean(stateJson.guardrails?.budgetExceeded);
+  const reviewPassStr = ctx?.reviewPassRate ?? stateJson.review?.passRate ?? '0%';
+  const reviewRate = parseFloat(String(reviewPassStr).replace('%', '')) || 0;
+  const liveExecuted =
+    ctx?.liveExecuted ??
+    (cfg.runPlaywright ||
+      ((stateJson.healer?.testsFixed || 0) + (stateJson.healer?.needsHuman || 0) > 0 &&
+        fs.existsSync(path.join(sprintOutputsDir, 'playwright-results.json'))));
+  const healRateStr = ctx?.healRate ?? stateJson.healer?.healRate ?? '0%';
+  const healRate = parseFloat(String(healRateStr).replace('%', '')) || 0;
+  const unauthoredGapsCount =
+    ctx?.unauthoredGapsCount ??
+    (stateJson.impact ? impactJson.summary?.unauthoredGapsCount || 0 : 0);
+
+  const clusters: any[] = liveExecuted && Array.isArray(rcaJson.clusters) ? rcaJson.clusters : [];
+  const openP1ProductDefects = clusters.filter(
+    c => c.category === 'product-defect' && c.highestPriority === 'P1'
+  ).length;
+  const openProductDefects = clusters.filter(c => c.category === 'product-defect').length;
+  const openHealableClusters = clusters.filter(c => c.healerAction === 'heal').length;
+
+  const checks = [
+    {
+      id: 'GATE-GUARDRAILS',
+      name: 'Latency & Token Guardrails Clear',
+      passed: !durationExceeded && !budgetExceeded,
+      actual: `durationExceeded=${durationExceeded}, budgetExceeded=${budgetExceeded}`,
+      threshold: 'both false',
+      blocking: true
+    },
+    {
+      id: 'GATE-REVIEW',
+      name: 'Static & OpenAPI Review Pass Rate',
+      passed: reviewRate >= cfg.gateReviewMin,
+      actual: `${reviewRate.toFixed(1)}%`,
+      threshold: `>= ${cfg.gateReviewMin}%`,
+      blocking: true
+    },
+    {
+      id: 'GATE-LIVE-PASS',
+      name: 'Live Playwright Pass / Heal Rate',
+      passed: liveExecuted ? healRate >= cfg.gatePassMin : false,
+      actual: liveExecuted ? `${healRate.toFixed(1)}%` : 'not-executed',
+      threshold: `>= ${cfg.gatePassMin}% (live run required)`,
+      blocking: liveExecuted
+    },
+    {
+      id: 'GATE-P1-DEFECTS',
+      name: 'Zero Open P1 Product Defects',
+      passed: openP1ProductDefects === 0,
+      actual: `${openP1ProductDefects} P1 product-defect(s)`,
+      threshold: '0',
+      blocking: true
+    },
+    {
+      id: 'GATE-UNAUTHORED-GAPS',
+      name: 'Zero Unauthored App-Diff Gaps',
+      passed: unauthoredGapsCount === 0,
+      actual: `${unauthoredGapsCount} unauthored gap(s)`,
+      threshold: '0',
+      blocking: true
+    }
+  ];
+
+  const blockingFailures = checks.filter(c => c.blocking && !c.passed);
+  const verdict: 'GO' | 'CONDITIONAL-HITL' | 'NO-GO' =
+    blockingFailures.length > 0
+      ? 'NO-GO'
+      : !liveExecuted || openProductDefects > 0 || openHealableClusters > 0 || (critiqueJson.summary?.highCount || 0) > 0
+        ? 'CONDITIONAL-HITL'
+        : 'GO';
+
+  const outJsonPath = path.join(sprintOutputsDir, 'release-gate.json');
+  const outMdPath = path.join(sprintOutputsDir, 'release-gate.md');
+  const timestamp = new Date().toISOString();
+
+  const report = {
+    runId: `release-gate-${timestamp}`,
+    timestamp,
+    verdict,
+    blockingFailuresCount: blockingFailures.length,
+    checks,
+    hitlNotes: [
+      ...(!liveExecuted ? ['Live Playwright execution was not run (`--run-playwright false`); run live suite before final merge.'] : []),
+      ...(openProductDefects > 0 ? [`${openProductDefects} product-defect cluster(s) in rca-report.md require engineering triage.`] : []),
+      ...(openHealableClusters > 0 ? [`${openHealableClusters} healable cluster(s) remain open for @healer.`] : []),
+      ...((critiqueJson.summary?.highCount || 0) > 0 ? [`${critiqueJson.summary.highCount} high-severity ambiguity finding(s) in requirements-critique.md.`] : [])
+    ],
+    outJsonPath,
+    outMdPath
+  };
+
+  writeJson(outJsonPath, report);
+
+  const md = [
+    '# Deterministic Release Gate & HITL Sign-Off Brief',
+    `**Generated:** ${timestamp} | **Verdict:** \`${verdict}\` | **Blocking Failures:** ${blockingFailures.length}`,
+    '',
+    '## Policy Checks',
+    '| Check | Status | Actual | Threshold | Blocking |',
+    '|---|---|---|---|---|',
+    ...checks.map(c => `| ${c.name} (\`${c.id}\`) | ${c.passed ? 'PASS' : c.blocking ? 'FAIL' : 'WARN'} | ${c.actual} | ${c.threshold} | ${c.blocking ? 'yes' : 'no'} |`),
+    '',
+    '## Human-in-the-Loop (HITL) Notes',
+    ...(report.hitlNotes.length > 0 ? report.hitlNotes.map(n => `- ${n}`) : ['- All gates passed with live verification; ready for HITL sign-off.']),
+    ''
+  ];
+
+  ensureDir(path.dirname(outMdPath));
+  fs.writeFileSync(outMdPath, md.join('\n'));
+  console.log(`  [ReleaseGate] verdict=${verdict} (blocking=${blockingFailures.length}/${checks.filter(c => c.blocking).length}) -> ${outJsonPath}`);
+
+  return report;
+}
+
+// ============================================================
 // Pipeline Execution & Reporting
 // ============================================================
 
@@ -1661,6 +1832,7 @@ async function runFullPipeline(cfg: CliConfig) {
   let budgetExceeded = false;
   const memoryBefore = loadMemory(cfg.memoryPath).length;
 
+  let critiqueResult: any = null;
   let impactResult: any = null;
   let plannerResult: any = null;
   let generatorResult: any = null;
@@ -1685,6 +1857,12 @@ async function runFullPipeline(cfg: CliConfig) {
   while (iteration < maxIter) {
     iteration++;
     console.log(`\n--- Pipeline Iteration ${iteration}/${maxIter} ---`);
+
+    if (iteration === 1 && cfg.critique && checkGuardrails('critique')) {
+      console.log('─ PHASE -1: REQUIREMENTS CRITIC ─');
+      const tCrit = Date.now();
+      critiqueResult = { ...(await runCritiqueStage(cfg)), durationMs: Date.now() - tCrit };
+    }
 
     if (
       iteration === 1 &&
@@ -1795,6 +1973,15 @@ async function runFullPipeline(cfg: CliConfig) {
   });
   const memoryAfter = loadMemory(cfg.memoryPath).length;
 
+  const releaseGateResult = evaluateReleaseGate(cfg, {
+    durationExceeded,
+    budgetExceeded,
+    reviewPassRate: reviewResult?.passRate || '0%',
+    healRate: healerResult?.healRate || '0%',
+    liveExecuted: cfg.runPlaywright,
+    unauthoredGapsCount
+  });
+
   const summary = {
     runId,
     timestamp: now,
@@ -1812,18 +1999,26 @@ async function runFullPipeline(cfg: CliConfig) {
       memoryEntriesRead: memoryBefore,
       memoryEntriesWritten: memoryAfter - memoryBefore
     },
+    ...(critiqueResult ? { critique: critiqueResult } : {}),
     ...(impactResult ? { impact: impactResult } : {}),
     planner: plannerResult,
     generator: generatorResult,
     review: reviewResult,
     healer: healerResult,
     rca: rcaResult,
+    releaseGate: {
+      verdict: releaseGateResult.verdict,
+      blockingFailuresCount: releaseGateResult.blockingFailuresCount,
+      outJsonPath: releaseGateResult.outJsonPath,
+      outMdPath: releaseGateResult.outMdPath
+    },
     summary: {
       totalTests: generatorResult?.specsGenerated || 0,
       reviewPassRate: reviewResult?.passRate || 'N/A',
       healRate: healerResult?.healRate || 'N/A',
       rcaClusters: rcaResult?.totalClusters || 0,
       unauthoredGapsCount,
+      releaseVerdict: releaseGateResult.verdict,
       pipelineDurationMs,
       overallStatus
     },
@@ -1846,11 +2041,18 @@ async function runFullPipeline(cfg: CliConfig) {
     `**Timestamp:** ${summary.timestamp}`,
     '',
     '## Phase Results',
+    ...(critiqueResult
+      ? [`- **Requirements Critic:** ${critiqueResult.status} (verdict=${critiqueResult.verdict}, score=${critiqueResult.readinessScore}/100, findings=${critiqueResult.totalFindings})`]
+      : []),
+    ...(impactResult
+      ? [`- **Impact Analysis:** ${impactResult.status} (mode=${impactResult.mode}, selected=${impactResult.selectedSpecsCount}, gaps=${impactResult.unauthoredGapsCount})`]
+      : []),
     `- **Planner:** ${plannerResult?.status} (${plannerResult?.scenariosGenerated || 0} scenarios: ${plannerResult?.apiScenarios || 0} API, ${plannerResult?.uiScenarios || 0} UI)`,
     `- **Generator:** ${generatorResult?.status} (${generatorResult?.specsGenerated || 0} specs: ${generatorResult?.uiSpecsCount || 0} UI, ${generatorResult?.apiSpecsCount || 0} API; ${generatorResult?.manualCasesWritten || 0} manual cases)`,
     `- **Review:** ${reviewResult?.status} (${reviewResult?.passed || 0}/${reviewResult?.totalSpecs || 0} passed — ${reviewResult?.passRate || 'N/A'})`,
     `- **Healer:** ${healerResult?.status} (fixed=${healerResult?.testsFixed || 0}, needs-human=${healerResult?.needsHuman || 0}, skipped=${healerResult?.testsSkipped || 0})`,
     `- **RCA:** ${rcaResult?.status} (clusters=${rcaResult?.totalClusters || 0}, heal=${rcaResult?.healableClusters || 0}, escalate=${rcaResult?.escalatedClusters || 0})`,
+    `- **Release Gate:** ${releaseGateResult.verdict} (blocking=${releaseGateResult.blockingFailuresCount})`,
     '',
     '## Outputs',
     `- Specs Directory: \`${cfg.specsDir}\``,
@@ -1865,7 +2067,7 @@ async function runFullPipeline(cfg: CliConfig) {
 
 async function main() {
   const cfg = parseCliArgs(process.argv.slice(2));
-  const validStages = ['impact', 'planner', 'planner-only', 'generator', 'review', 'heal', 'healer', 'rca', 'manual-review', 'full', 'route'];
+  const validStages = ['critique', 'impact', 'planner', 'planner-only', 'generator', 'review', 'heal', 'healer', 'rca', 'release-gate', 'manual-review', 'full', 'route'];
 
   if (!cfg.stage || !validStages.includes(cfg.stage)) {
     console.error(`Usage: npx tsx scripts/orchestrate.ts <${validStages.join('|')}> [options]`);
@@ -1873,6 +2075,27 @@ async function main() {
   }
 
   console.log(`\nORCHESTRATOR — Stage: ${cfg.stage} (Sprint ${cfg.sprint})`);
+
+  if (cfg.stage === 'critique') {
+    const t0 = Date.now();
+    const critiqueResult = { ...(await runCritiqueStage(cfg)), durationMs: Date.now() - t0 };
+    writeJson(cfg.statePath, {
+      runId: `orchestrator-critique-${new Date().toISOString()}`,
+      timestamp: new Date().toISOString(),
+      workflow: 'critique',
+      critique: critiqueResult,
+      overallStatus: critiqueResult.highCount === 0 ? 'success' : 'partial'
+    });
+    return;
+  }
+
+  if (cfg.stage === 'release-gate') {
+    const gate = evaluateReleaseGate(cfg);
+    if (gate.verdict === 'NO-GO') {
+      process.exit(1);
+    }
+    return;
+  }
 
   if (cfg.stage === 'impact') {
     const t0 = Date.now();

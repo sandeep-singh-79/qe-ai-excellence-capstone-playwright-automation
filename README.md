@@ -272,8 +272,10 @@ npx playwright test --grep-invert @failing_demo
 Run risk-based impact analysis (`@impact-analyzer`) and execute only Tier 1 smoke + Tier 2 impacted specs:
 
 ```bash
+npx tsx scripts/orchestrate.ts critique
 npx tsx scripts/orchestrate.ts impact --changed-files <path-to-changed-files.txt>
 npx tsx scripts/orchestrate.ts full --changed-files <path-to-changed-files.txt> --run-playwright true --playwright-scope impacted
+npx tsx scripts/orchestrate.ts release-gate
 ```
 
 List all discovered tests:

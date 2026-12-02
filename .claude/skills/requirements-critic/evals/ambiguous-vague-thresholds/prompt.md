@@ -1,0 +1,1 @@
+Audit a requirements markdown snippet containing both vague ACs ("Page loads fast", "Errors handled gracefully") and concrete measurable ACs ("Search responds in < 1500ms"). Verify only the unmeasurable ACs are flagged as high-severity `ambiguous-ac` findings.

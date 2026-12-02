@@ -34,7 +34,7 @@ Use `.agents/skills/orchestrator/scripts/orchestrator.ps1` to invoke the orchest
 
 | PowerShell Parameter | `orchestrate.ts` Flag | Description | Example |
 |---|---|---|---|
-| `-Workflow` | `<stage>` (positional) | `impact`, `planner`, `planner-only`, `generator`, `review`, `heal`, `rca`, `manual-review`, `full`, `route` | `-Workflow full` |
+| `-Workflow` | `<stage>` (positional) | `critique`, `impact`, `planner`, `planner-only`, `generator`, `review`, `heal`, `rca`, `release-gate`, `manual-review`, `full`, `route` | `-Workflow full` |
 | `-RequirementsPath` | `--requirements` | Path to requirements markdown | `-RequirementsPath artifacts/inputs/requirements.md` |
 | `-OpenApiPath` | `--openapi` | Path to OpenAPI JSON spec | `-OpenApiPath artifacts/inputs/openapi.json` |
 | `-VariantMode` | `--variant-mode` | Variant generation mode: `automatic` (default) or `manual` | `-VariantMode automatic` |

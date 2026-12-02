@@ -1,0 +1,53 @@
+{
+  "runId": "release-gate-2026-12-02T12:23:54.357Z",
+  "timestamp": "2026-12-02T12:23:54.357Z",
+  "verdict": "NO-GO",
+  "blockingFailuresCount": 1,
+  "checks": [
+    {
+      "id": "GATE-GUARDRAILS",
+      "name": "Latency & Token Guardrails Clear",
+      "passed": true,
+      "actual": "durationExceeded=false, budgetExceeded=false",
+      "threshold": "both false",
+      "blocking": true
+    },
+    {
+      "id": "GATE-REVIEW",
+      "name": "Static & OpenAPI Review Pass Rate",
+      "passed": true,
+      "actual": "100.0%",
+      "threshold": ">= 95%",
+      "blocking": true
+    },
+    {
+      "id": "GATE-LIVE-PASS",
+      "name": "Live Playwright Pass / Heal Rate",
+      "passed": true,
+      "actual": "95.8%",
+      "threshold": ">= 90% (live run required)",
+      "blocking": true
+    },
+    {
+      "id": "GATE-P1-DEFECTS",
+      "name": "Zero Open P1 Product Defects",
+      "passed": true,
+      "actual": "0 P1 product-defect(s)",
+      "threshold": "0",
+      "blocking": true
+    },
+    {
+      "id": "GATE-UNAUTHORED-GAPS",
+      "name": "Zero Unauthored App-Diff Gaps",
+      "passed": false,
+      "actual": "2 unauthored gap(s)",
+      "threshold": "0",
+      "blocking": true
+    }
+  ],
+  "hitlNotes": [
+    "2 healable cluster(s) remain open for @healer."
+  ],
+  "outJsonPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\release-gate.json",
+  "outMdPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\release-gate.md"
+}

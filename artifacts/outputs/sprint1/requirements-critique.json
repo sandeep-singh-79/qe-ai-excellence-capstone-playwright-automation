@@ -1,0 +1,62 @@
+{
+  "runId": "critique-2026-12-02T12:22:40.023Z",
+  "timestamp": "2026-12-02T12:22:40.024Z",
+  "verdict": "ready-with-warnings",
+  "readinessScore": 60,
+  "summary": {
+    "storiesAnalyzed": 10,
+    "totalAcs": 42,
+    "apiOperationsAnalyzed": 15,
+    "totalFindings": 5,
+    "highCount": 0,
+    "mediumCount": 5,
+    "lowCount": 0
+  },
+  "findings": [
+    {
+      "id": "CRIT-NEG-2-Home-Page-Events-Listi",
+      "severity": "medium",
+      "category": "missing-negative-ac",
+      "target": "2. Home Page / Events Listing (line 28)",
+      "evidence": "5 AC(s), all positive/happy-path",
+      "message": "Story \"2. Home Page / Events Listing\" has no negative, boundary, or unauthorized/error acceptance criteria.",
+      "suggestion": "Add at least one negative AC (e.g., invalid input, missing field, or unauthorized access)."
+    },
+    {
+      "id": "CRIT-NEG-3-Event-Details-Page",
+      "severity": "medium",
+      "category": "missing-negative-ac",
+      "target": "3. Event Details Page (line 47)",
+      "evidence": "4 AC(s), all positive/happy-path",
+      "message": "Story \"3. Event Details Page\" has no negative, boundary, or unauthorized/error acceptance criteria.",
+      "suggestion": "Add at least one negative AC (e.g., invalid input, missing field, or unauthorized access)."
+    },
+    {
+      "id": "CRIT-NEG-4-Booking-Flow",
+      "severity": "medium",
+      "category": "missing-negative-ac",
+      "target": "4. Booking Flow (line 65)",
+      "evidence": "5 AC(s), all positive/happy-path",
+      "message": "Story \"4. Booking Flow\" has no negative, boundary, or unauthorized/error acceptance criteria.",
+      "suggestion": "Add at least one negative AC (e.g., invalid input, missing field, or unauthorized access)."
+    },
+    {
+      "id": "CRIT-NEG-5-User-Profile-My-Bookin",
+      "severity": "medium",
+      "category": "missing-negative-ac",
+      "target": "5. User Profile / My Bookings (line 84)",
+      "evidence": "4 AC(s), all positive/happy-path",
+      "message": "Story \"5. User Profile / My Bookings\" has no negative, boundary, or unauthorized/error acceptance criteria.",
+      "suggestion": "Add at least one negative AC (e.g., invalid input, missing field, or unauthorized access)."
+    },
+    {
+      "id": "CRIT-NEG-6-Admin-Functions",
+      "severity": "medium",
+      "category": "missing-negative-ac",
+      "target": "6. Admin Functions (line 101)",
+      "evidence": "4 AC(s), all positive/happy-path",
+      "message": "Story \"6. Admin Functions\" has no negative, boundary, or unauthorized/error acceptance criteria.",
+      "suggestion": "Add at least one negative AC (e.g., invalid input, missing field, or unauthorized access)."
+    }
+  ]
+}

@@ -1,14 +1,151 @@
 {
-  "runId": "heal-2026-12-02T11:17:20.774Z",
-  "timestamp": "2026-12-02T11:17:20.774Z",
+  "runId": "heal-2026-12-02T12:22:40.223Z",
+  "timestamp": "2026-12-02T12:22:40.223Z",
   "summary": {
     "scope": "impacted",
-    "totalTests": 0,
-    "testsFixed": 0,
+    "totalTests": 48,
+    "testsFixed": 46,
     "testsSkipped": 0,
-    "healRate": "100.0%",
+    "healRate": "95.8%",
     "status": "completed"
   },
-  "testsHealed": [],
-  "rtmUpdates": []
+  "testsHealed": [
+    {
+      "acId": "decrements available seats atomically after booking",
+      "specFile": "api-bookings.spec.ts",
+      "failureCategory": "test-script-bug",
+      "healerAction": "heal",
+      "seenInMemory": true,
+      "fixApplied": "[Memory guard: prior unresolved test-script-bug] TypeError: Cannot read properties of undefined (reading 'id')",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    },
+    {
+      "acId": "total price follows the number of tickets selected",
+      "specFile": "booking.spec.ts",
+      "failureCategory": "test-script-bug",
+      "healerAction": "heal",
+      "seenInMemory": true,
+      "fixApplied": "[Memory guard: prior unresolved test-script-bug] TimeoutError: locator.click: Timeout 10000ms exceeded.",
+      "testPasses": false,
+      "finalStatus": "needs-human"
+    }
+  ],
+  "rtmUpdates": [
+    {
+      "acId": "POST--auth-register",
+      "status": "done",
+      "reason": "Passed live Playwright test (POST--auth-register-0: POST /auth/register)"
+    },
+    {
+      "acId": "POST--auth-login",
+      "status": "done",
+      "reason": "Passed live Playwright test (POST--auth-login-1: POST /auth/login)"
+    },
+    {
+      "acId": "GET--auth-me",
+      "status": "done",
+      "reason": "Passed live Playwright test (GET--auth-me-2: GET /auth/me)"
+    },
+    {
+      "acId": "GET--bookings",
+      "status": "done",
+      "reason": "Passed live Playwright test (GET--bookings-3: GET /bookings)"
+    },
+    {
+      "acId": "POST--bookings",
+      "status": "done",
+      "reason": "Passed live Playwright test (POST--bookings-4: POST /bookings)"
+    },
+    {
+      "acId": "GET--bookings-ref--ref-",
+      "status": "done",
+      "reason": "Passed live Playwright test (GET--bookings-ref--ref--5: GET /bookings/ref/{ref})"
+    },
+    {
+      "acId": "GET--bookings--id-",
+      "status": "done",
+      "reason": "Passed live Playwright test (GET--bookings--id--6: GET /bookings/{id})"
+    },
+    {
+      "acId": "DELETE--bookings--id-",
+      "status": "done",
+      "reason": "Passed live Playwright test (DELETE--bookings--id--7: DELETE /bookings/{id})"
+    },
+    {
+      "acId": "GET--health",
+      "status": "done",
+      "reason": "Passed live Playwright test (GET--health-13: GET /health)"
+    },
+    {
+      "acId": "GET--config",
+      "status": "done",
+      "reason": "Passed live Playwright test (GET--config-14: GET /config)"
+    },
+    {
+      "acId": "AC-LOGIN-001",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-LOGIN-001: Valid credentials authenticate the user)"
+    },
+    {
+      "acId": "AC-LOGIN-002",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-LOGIN-002: Invalid credentials show error message)"
+    },
+    {
+      "acId": "AC-LOGIN-003",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-LOGIN-003: Password field masks input)"
+    },
+    {
+      "acId": "AC-LOGIN-004",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-LOGIN-004: \"Remember me\" checkbox functionality)"
+    },
+    {
+      "acId": "AC-BOOK-001",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-BOOK-001: User can book an event)"
+    },
+    {
+      "acId": "AC-BOOK-002",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-BOOK-002: Seat selection works)"
+    },
+    {
+      "acId": "AC-BOOK-003",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-BOOK-003: Price calculation is correct)"
+    },
+    {
+      "acId": "AC-BOOK-004",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-BOOK-004: Booking confirmation displayed)"
+    },
+    {
+      "acId": "AC-BOOK-005",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-BOOK-005: Cancel booking functionality)"
+    },
+    {
+      "acId": "AC-PROFILE-001",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-PROFILE-001: My bookings page loads)"
+    },
+    {
+      "acId": "AC-PROFILE-002",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-PROFILE-002: Bookings list displays correctly)"
+    },
+    {
+      "acId": "AC-PROFILE-003",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-PROFILE-003: Cancel booking from profile)"
+    },
+    {
+      "acId": "AC-PROFILE-004",
+      "status": "done",
+      "reason": "Passed live Playwright test (AC-PROFILE-004: Booking status indicators)"
+    }
+  ]
 }

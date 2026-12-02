@@ -1,10 +1,10 @@
 {
-  "runId": "orchestrator-2026-12-02T11-17-20-609Z",
-  "timestamp": "2026-12-02T11:17:20.778Z",
+  "runId": "orchestrator-2026-12-02T12-22-39-904Z",
+  "timestamp": "2026-12-02T12:23:54.353Z",
   "workflow": "full",
   "sprintNumber": 1,
   "iterationsExecuted": 1,
-  "pipelineDurationMs": 169,
+  "pipelineDurationMs": 74449,
   "guardrails": {
     "maxDurationMs": 300000,
     "durationExceeded": false,
@@ -12,8 +12,19 @@
     "tokensUsed": 0,
     "budgetExceeded": false,
     "memoryPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\memory.jsonl",
-    "memoryEntriesRead": 122,
-    "memoryEntriesWritten": 1
+    "memoryEntriesRead": 126,
+    "memoryEntriesWritten": 3
+  },
+  "critique": {
+    "status": "completed",
+    "verdict": "ready-with-warnings",
+    "readinessScore": 60,
+    "totalFindings": 5,
+    "highCount": 0,
+    "mediumCount": 5,
+    "outJsonPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\requirements-critique.json",
+    "outMdPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\requirements-critique.md",
+    "durationMs": 140
   },
   "impact": {
     "status": "completed",
@@ -29,7 +40,7 @@
     "unauthoredGapsCount": 2,
     "outJsonPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\impact-report.json",
     "outMdPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\impact-report.md",
-    "durationMs": 131
+    "durationMs": 151
   },
   "planner": {
     "status": "completed",
@@ -38,7 +49,7 @@
     "apiScenarios": 16,
     "scenariosPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\planner\\api-scenarios.json",
     "planPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\planner\\execution-plan.json",
-    "durationMs": 11
+    "durationMs": 8
   },
   "generator": {
     "status": "completed",
@@ -50,7 +61,7 @@
     "manualCasesPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\manual-cases.json",
     "gapReportPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\generator\\gap-report.json",
     "gapsDetected": 0,
-    "durationMs": 12
+    "durationMs": 11
   },
   "review": {
     "status": "completed",
@@ -62,32 +73,43 @@
     "findingsCount": 0,
     "findingsPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\review-findings.json",
     "reviews": [],
-    "durationMs": 7
+    "durationMs": 6
   },
   "healer": {
     "status": "completed",
-    "testsFixed": 0,
+    "testsFixed": 46,
     "testsSkipped": 0,
-    "needsHuman": 0,
-    "healRate": "100.0%",
+    "needsHuman": 2,
+    "healRate": "95.8%",
     "outputPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\healer-analysis.json",
-    "durationMs": 5
+    "durationMs": 73839
   },
   "rca": {
-    "status": "skipped",
+    "status": "completed",
     "phase": "final",
-    "totalClusters": 0,
-    "healableClusters": 0,
+    "totalFailedTests": 2,
+    "totalClusters": 2,
+    "healableClusters": 2,
     "escalatedClusters": 0,
-    "durationMs": 0
+    "skippedClusters": 0,
+    "outJsonPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\rca-report.json",
+    "outMdPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\rca-report.md",
+    "durationMs": 292
+  },
+  "releaseGate": {
+    "verdict": "NO-GO",
+    "blockingFailuresCount": 1,
+    "outJsonPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\release-gate.json",
+    "outMdPath": "C:\\Users\\Sandeep\\OneDrive - R Systems International Ltd\\Data\\Projects\\QE_AI_Excellence\\Capstone\\playwright-automation\\artifacts\\outputs\\sprint1\\release-gate.md"
   },
   "summary": {
     "totalTests": 15,
     "reviewPassRate": "100.0%",
-    "healRate": "100.0%",
-    "rcaClusters": 0,
+    "healRate": "95.8%",
+    "rcaClusters": 2,
     "unauthoredGapsCount": 2,
-    "pipelineDurationMs": 169,
+    "releaseVerdict": "NO-GO",
+    "pipelineDurationMs": 74449,
     "overallStatus": "partial"
   },
   "outputs": {

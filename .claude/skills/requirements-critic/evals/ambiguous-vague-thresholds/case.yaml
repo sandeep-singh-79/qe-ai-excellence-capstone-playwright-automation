@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ambiguous-vague-thresholds
+expected_outcome: |
+  Flags vague/unmeasurable terms ("fast", "user-friendly", "gracefully") lacking numeric oracles as high-severity ambiguous-ac findings, while NOT false-positiving on ACs that include concrete numeric thresholds (< 1500ms, HTTP 400).

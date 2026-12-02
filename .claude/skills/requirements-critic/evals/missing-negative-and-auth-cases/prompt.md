@@ -1,0 +1,1 @@
+Audit a functional Booking story with only positive ACs and a `POST /bookings` OpenAPI operation that defines only `201`. Verify both `missing-negative-ac` and `openapi-missing-error-response` are reported.

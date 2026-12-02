@@ -1,6 +1,6 @@
 {
-  "runId": "rca-2026-12-02T11:13:41.790Z",
-  "timestamp": "2026-12-02T11:13:41.792Z",
+  "runId": "rca-2026-12-02T12:23:54.328Z",
+  "timestamp": "2026-12-02T12:23:54.330Z",
   "phase": "final",
   "summary": {
     "totalFailedTests": 2,
@@ -17,9 +17,9 @@
       "highestPriority": "P2",
       "memoryStatus": "known-recurring",
       "priorContext": {
-        "timestamp": "2026-12-02T11:12:30.735Z",
+        "timestamp": "2026-12-02T12:22:40.223Z",
         "decision": "heal",
-        "rationale": "First observed test-script-bug in live Playwright run; eligible for targeted @healer patch.",
+        "rationale": "Recurring test-script-bug already seen in prior memory (2026-12-02T11:12:30.735Z); avoid repeating failed fix.",
         "attemptedFix": "none (automated triage only; awaiting @healer patch)",
         "notes": "RCA triage action=heal; inspect test-results error-context.md for api-bookings.spec.ts."
       },
@@ -52,9 +52,9 @@
       "highestPriority": "P2",
       "memoryStatus": "known-recurring",
       "priorContext": {
-        "timestamp": "2026-12-02T11:12:30.735Z",
+        "timestamp": "2026-12-02T12:22:40.223Z",
         "decision": "heal",
-        "rationale": "First observed test-script-bug in live Playwright run; eligible for targeted @healer patch.",
+        "rationale": "Recurring test-script-bug already seen in prior memory (2026-12-02T11:12:30.735Z); avoid repeating failed fix.",
         "attemptedFix": "none (automated triage only; awaiting @healer patch)",
         "notes": "RCA triage action=heal; inspect test-results error-context.md for booking.spec.ts."
       },

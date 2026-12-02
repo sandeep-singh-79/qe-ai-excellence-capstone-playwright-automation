@@ -9,11 +9,13 @@ description: Central decision logic that routes the orchestrator to the correct 
 
 **Inputs:**
 - `rtmPath` — File path to `rtm/rtm.json` (Requirements Traceability Matrix on disk)
-- `currentStage` — Current orchestrator stage (`planner`, `generator`, `review`, `heal`, `full`, `manual-review`, `planner-only`)
+- `currentStage` — Current orchestrator stage (`critique`, `impact`, `planner`, `generator`, `review`, `heal`, `rca`, `release-gate`, `full`, `manual-review`, `planner-only`)
 - `mode` — Generator mode (`manual|both|specs`), defaults to `"both"`
 - `qualityGate` — Quality gate condition string (e.g., `"passRate>=95%"`), defaults to `"passRate>=95%"`
 
 **Decision Logic (priority order):**
+
+0. **Pre-Planning (when `--critique true` or app diff inputs exist)** → run `@requirements-critic` (`critique`) and/or `@impact-analyzer` (`impact`) before `planner`.
 
 1. **If any RTM entry `status: "planned"`** → return `nextStage: "planner"`
    - RTM not yet populated; planner must run to identify gaps and set statuses.
@@ -76,7 +78,8 @@ switch (routing.nextStage) {
     await runStage("heal", { maxAttempts: Math.max(1, maxHealingAttempts - 1), ... });
     break;
   case "exit":
-    // Produce final summary and exit
+    // Run deterministic release gate and produce final summary before exiting
+    await runStage("release-gate", inputs);
     produceSummaryReport();
     process.exit(0);
     break;

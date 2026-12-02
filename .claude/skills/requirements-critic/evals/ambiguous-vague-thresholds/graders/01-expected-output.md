@@ -1,0 +1,3 @@
+- `verdict` equals `"needs-clarification"`
+- `findings` flags the vague ACs (`fast`, `gracefully`) with `severity: "high"` and `category: "ambiguous-ac"`
+- No finding is emitted for the measurable `< 1500ms` AC

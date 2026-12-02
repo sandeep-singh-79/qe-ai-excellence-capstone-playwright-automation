@@ -1,5 +1,5 @@
 # Impact Analysis & Risk-Based Test Selection Report
-**Generated:** 2026-12-02T11:17:20.730Z | **Mode:** `targeted` | **Core Escalation:** `false`
+**Generated:** 2026-12-02T12:22:40.182Z | **Mode:** `targeted` | **Core Escalation:** `false`
 **Changed Files:** 3 | **Impacted Domains:** bookings
 **Selected:** 11 / 23 specs (Tier 1 Smoke: 6, Tier 2 Impacted: 5, Deferred: 12)
 

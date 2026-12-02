@@ -1,0 +1,54 @@
+{
+  "vagueTerms": [
+    "fast",
+    "quick",
+    "quickly",
+    "slow",
+    "correctly",
+    "properly",
+    "gracefully",
+    "user-friendly",
+    "intuitive",
+    "seamless",
+    "seamlessly",
+    "appropriate",
+    "appropriately",
+    "adequate",
+    "sufficient",
+    "timely",
+    "as expected",
+    "without issues"
+  ],
+  "measurableOracleRegex": "(\\b\\d+(?:\\.\\d+)?\\s*(?:ms|s|sec|seconds?|px|%|mb|kb)\\b|\\b[1-5]\\d{2}\\b|[<>]=?\\s*\\d+|\\bwcag\\b|\\btoBe|http\\s+[1-5]\\d{2}|\\/\\w+)",
+  "negativeKeywords": [
+    "invalid",
+    "error",
+    "fail",
+    "fails",
+    "empty",
+    "missing",
+    "unauthorized",
+    "forbidden",
+    "400",
+    "401",
+    "403",
+    "404",
+    "exceed",
+    "duplicate",
+    "reject",
+    "expired",
+    "offline",
+    "network"
+  ],
+  "exemptNegativeStories": [
+    "performance",
+    "accessibility",
+    "responsive",
+    "error handling"
+  ],
+  "penalties": {
+    "high": 15,
+    "medium": 8,
+    "low": 3
+  }
+}

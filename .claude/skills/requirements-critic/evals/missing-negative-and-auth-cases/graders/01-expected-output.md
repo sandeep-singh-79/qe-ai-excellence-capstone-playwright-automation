@@ -1,0 +1,3 @@
+- `findings` contains `category: "missing-negative-ac"` for the Booking story
+- `findings` contains `category: "openapi-missing-error-response"` for `POST /bookings`
+- `verdict` equals `"ready-with-warnings"`

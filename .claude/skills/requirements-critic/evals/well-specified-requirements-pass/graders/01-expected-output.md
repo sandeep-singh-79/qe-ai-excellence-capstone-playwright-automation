@@ -1,0 +1,3 @@
+- `verdict` equals `"ready"`
+- `readinessScore` equals `100`
+- `summary.totalFindings` equals `0`
