@@ -1,0 +1,15 @@
+[API] GET https://api.eventhub.rahulshettyacademy.com/api/health -> 200
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/health"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "timestamp": "2026-12-04T04:43:25.882Z",
+      "dbStatus": "connected"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/auth/register",
+    "body": {
+      "email": "apitest_1796359403930_1118@example.com",
+      "password": "***"
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "token": "***",
+      "user": {
+        "id": 40583,
+        "email": "apitest_1796359403930_1118@example.com"
+      }
+    }
+  }
+}
