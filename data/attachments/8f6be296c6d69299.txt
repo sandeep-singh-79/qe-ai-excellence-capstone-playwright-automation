@@ -1,0 +1,22 @@
+[API] POST https://api.eventhub.rahulshettyacademy.com/api/auth/register -> 201
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.eventhub.rahulshettyacademy.com/api/auth/register",
+    "body": {
+      "email": "apitest_1797019182191_2830@example.com",
+      "password": "***"
+    }
+  },
+  "response": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "token": "***",
+      "user": {
+        "id": 42733,
+        "email": "apitest_1797019182191_2830@example.com"
+      }
+    }
+  }
+}
